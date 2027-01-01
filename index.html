@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="theme-color" content="#24463c">
+  <!-- 카카오맵 공식 안내에 따라 *.kakaocdn.net을 허용한다. daumcdn.net은 종료 중이지만 완전 전환까지 남겨 둔다.
+       스킴을 적지 않으면 https 사이트에서는 https만, http://localhost에서는 http도 허용된다(SDK가 페이지 스킴을 따른다). -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' dapi.kakao.com *.kakaocdn.net *.daumcdn.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: *.kakaocdn.net *.daumcdn.net *.kakao.com; connect-src 'self' dapi.kakao.com *.kakaocdn.net *.daumcdn.net; base-uri 'none'; form-action 'none'">
+  <title>Family Trip</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2324463c'/%3E%3Cpath d='M16 6a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z' fill='%23f0b66e'/%3E%3Ccircle cx='16' cy='13' r='2.6' fill='%2324463c'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main id="gate" class="gate" hidden>
+    <form id="gateForm" class="gate-card">
+      <h1>Family Trip</h1>
+      <p>가족 비밀번호를 입력해 주세요.</p>
+      <label for="pw">비밀번호</label>
+      <div class="pw-row">
+        <input id="pw" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" required aria-describedby="gateError">
+        <button type="button" id="pwToggle" aria-pressed="false">보기</button>
+      </div>
+      <label class="remember"><input id="remember" type="checkbox" checked> 이 기기에서 30일 동안 기억</label>
+      <button id="gateSubmit" class="btn primary" type="submit">들어가기</button>
+      <p id="gateError" class="error" role="alert"></p>
+    </form>
+  </main>
+  <div id="app" hidden></div>
+  <div id="toast" class="toast" role="status"></div>
+  <noscript>이 페이지를 보려면 JavaScript를 켜 주세요.</noscript>
+</body>
+</html>
